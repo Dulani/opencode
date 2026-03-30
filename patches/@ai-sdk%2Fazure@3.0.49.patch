@@ -1,0 +1,36 @@
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -69,10 +69,14 @@
+     let fullUrl;
+     if (options.useDeploymentBasedUrls) {
+       fullUrl = new URL(`${baseUrlPrefix}/deployments/${modelId}${path}`);
++    } else if (options.baseURL) {
++      fullUrl = new URL(`${baseUrlPrefix}${path}`);
+     } else {
+       fullUrl = new URL(`${baseUrlPrefix}/v1${path}`);
+     }
+-    fullUrl.searchParams.set("api-version", apiVersion);
++    if (!options.baseURL) {
++      fullUrl.searchParams.set("api-version", apiVersion);
++    }
+     return fullUrl.toString();
+   };
+   const createChatModel = (deploymentName) => new import_internal2.OpenAIChatLanguageModel(deploymentName, {
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -58,10 +58,14 @@
+     let fullUrl;
+     if (options.useDeploymentBasedUrls) {
+       fullUrl = new URL(`${baseUrlPrefix}/deployments/${modelId}${path}`);
++    } else if (options.baseURL) {
++      fullUrl = new URL(`${baseUrlPrefix}${path}`);
+     } else {
+       fullUrl = new URL(`${baseUrlPrefix}/v1${path}`);
+     }
+-    fullUrl.searchParams.set("api-version", apiVersion);
++    if (!options.baseURL) {
++      fullUrl.searchParams.set("api-version", apiVersion);
++    }
+     return fullUrl.toString();
+   };
+   const createChatModel = (deploymentName) => new OpenAIChatLanguageModel(deploymentName, {
