@@ -175,6 +175,14 @@ const targets = singleFlag
     })
   : allTargets
 
+if (!/^\d+\.\d+\.\d+-rand-patch$/.test(Script.version)) {
+  console.error(
+    `Build blocked: version string must match \`X.Y.Z-rand-patch\` (got: ${Script.version}).\n` +
+    `This indicates the OPENCODE_VERSION env var or version derivation is wrong. Check the value passed to OPENCODE_VERSION and fix it before rebuilding.`
+  )
+  process.exit(1)
+}
+
 await $`rm -rf dist`
 
 const binaries: Record<string, string> = {}
