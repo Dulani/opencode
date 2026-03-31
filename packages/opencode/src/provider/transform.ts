@@ -808,6 +808,12 @@ export namespace ProviderTransform {
       }
     }
 
+    if (input.model.api.npm === "@ai-sdk/anthropic" || input.model.api.npm === "@ai-sdk/google-vertex/anthropic") {
+      result["contextManagement"] = {
+        edits: [{ type: "clear_thinking_20251015", keep: { type: "thinking_turns", value: 1 } }],
+      }
+    }
+
     // Enable thinking for reasoning models on alibaba-cn (DashScope).
     // DashScope's OpenAI-compatible API requires `enable_thinking: true` in the request body
     // to return reasoning_content. Without it, models like kimi-k2.5, qwen-plus, qwen3, qwq,
