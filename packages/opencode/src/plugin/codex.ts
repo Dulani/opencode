@@ -387,13 +387,26 @@ export async function CodexAuthPlugin(input: PluginInput): Promise<Hooks> {
                   output: 0,
                   cache: { read: 0, write: 0 },
                 },
-                limit: model.id.includes("gpt-5.5")
-                  ? {
-                      context: 400_000,
-                      input: 272_000,
-                      output: 128_000,
-                    }
-                  : model.limit,
+                limit:
+                  model.api.id === "gpt-5.4"
+                    ? {
+                        context: 1_050_000,
+                        input: 922_000,
+                        output: 128_000,
+                      }
+                    : model.api.id === "gpt-5.4-mini"
+                      ? {
+                          context: 400_000,
+                          input: 272_000,
+                          output: 128_000,
+                        }
+                      : model.api.id === "gpt-5.5"
+                        ? {
+                            context: 1_050_000,
+                            input: 922_000,
+                            output: 128_000,
+                          }
+                        : model.limit,
               },
             ]),
         )
